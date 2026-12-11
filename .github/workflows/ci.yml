@@ -93,4 +93,5 @@ jobs:
         if: steps.copilot-secret.outputs.present == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr comment --body-file revue.md
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file revue.md
